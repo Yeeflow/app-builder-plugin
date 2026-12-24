@@ -1,69 +1,72 @@
 # Yeeflow App Builder Plugin
 
-Release **1.20.2** is a validator and packaging patch for all host packages: the shared expression validator now gives the same verdict in every skill (list-valued variables, `dateDiff` units), and two references cited by bundled skills now ship in every package. It preserves all 31 skills and the existing direct-MCP transport. 1.20.1 added publisher-side packaging for a future single-entry registered-App distribution; that work and its OpenAI publication limits are unchanged. See [release notes](docs/releases/yeeflow-app-builder-v1.20.2.md) and [verification limits](docs/standards/multi-account-oauth.md). This GitHub release does not publish or update a ChatGPT store listing.
-
-Work with business data, manage tasks, and build applications in Yeeflow through guided skills and the unified hosted MCP connection. This repository maintains separate packages for Codex, ChatGPT Web and Claude.
-
-Current repository: [Yeeflow/app-builder-plugin](https://github.com/Yeeflow/app-builder-plugin). It is private; repository-based installation requires access to this repository. The default **`main` branch** contains the complete Codex and Claude marketplace sources. **`stable`** follows the validated release commit for branch-pinned installations. Claude support first entered `stable` through [PR #1](https://github.com/Yeeflow/app-builder-plugin/pull/1) and has now been reconciled into `main`.
+Use Yeeflow in Codex to build applications, manage records and handle approval tasks. Choose your Codex branch before installing or updating.
 
 ## Version and packages
 
-The Codex/OpenAI release version is **1.20.2**. The generated Claude mirror is synchronized at the same version to preserve shared-resource parity; Claude host installation and multi-account runtime require separate acceptance. Both retain 31 Skills and the unified OAuth MCP connection. 1.18.0 added the Yeeflow Feature Configuration Guide skill and 1.18.1 fixes its helper under symlinked plugin caches; see the [1.18.0](docs/releases/yeeflow-app-builder-v1.18.0.md) and [1.18.1](docs/releases/yeeflow-app-builder-v1.18.1.md) release notes and the [1.17.0 release notes](docs/releases/yeeflow-app-builder-v1.17.0.md) for direct Form Action execution.
+| Codex branch | Version | Skills | Choose this branch for |
+| --- | --- | --- | --- |
+| [main](https://github.com/Yeeflow/app-builder-plugin/tree/main/dist/yeeflow-app-builder-plugin) | **2.0.0-rc.71** | 2 | Testing the new Builder and Worker workflows against the production Yeeflow service |
+| [stable](https://github.com/Yeeflow/app-builder-plugin/tree/stable/dist/yeeflow-app-builder-plugin) | **1.20.2** | 31 | Keeping the [validated 1.x release](docs/releases/yeeflow-app-builder-v1.20.2.md) |
 
-| Host | Marketplace / plugin | Package on `main` and `stable` |
+Both branches use the same plugin ID, `yeeflow-app-builder@yeeflow`, and the same [marketplace entry](.agents/plugins/marketplace.json). Updating a marketplace pinned to `stable` keeps you on 1.20.2. To try the release candidate, select `main` as the Git ref for the Yeeflow marketplace.
+
+On `main`, [Builder](dist/yeeflow-app-builder-plugin/skills/yeeflow-builder/SKILL.md) uses the bundled SDK to plan and validate application changes. [Worker](dist/yeeflow-app-builder-plugin/skills/yeeflow-worker/SKILL.md) handles records, tasks, sharing and administration. If you previously invoked a specialist skill by name, describe the outcome you need to Builder or Worker.
+
+| Host | Marketplace / plugin | Package |
 | --- | --- | --- |
-| Codex App | `yeeflow` / `yeeflow-app-builder` | `dist/yeeflow-app-builder-plugin` |
-| ChatGPT Web | Host-specific registered Apps profile | Built from the shared OpenAI payload; see [build profiles](docs/standards/plugin-host-build-profiles.md) |
+| Codex | `yeeflow` / `yeeflow-app-builder` | `dist/yeeflow-app-builder-plugin` |
 | Claude | `yeeflow-claude` / `yeeflow` (1.20.2) | `dist/yeeflow-claude-plugin` |
 | Grok Bot and Cursor | `yeeflow-cursor` / `yeeflow` (1.20.2) | `dist/yeeflow-cursor-plugin` |
 
-The repository name is independent of the plugin identity. Codex identities remain unchanged; the Claude public-directory candidate uses `yeeflow` with display name Yeeflow. Publishing source changes to GitHub does not submit or update an OpenAI store listing or migrate existing installations.
-
 ## Install in Codex App
 
-For a new repository-based installation from the public repository:
+### New GitHub installation
+
+In Codex, add the Git marketplace using the settings below. Choose `stable` instead of `main` for version 1.20.2. Use a GitHub account with access to the repository.
 
 ```text
 Source: https://github.com/Yeeflow/app-builder-plugin.git
-Git ref: stable
+Git ref: main
 Sparse paths:
-  .agents/plugins/marketplace.json
+  .agents/plugins
   dist/yeeflow-app-builder-plugin
 ```
 
-Expected installed identity:
-
-```text
-Marketplace: Yeeflow
-Plugin: Yeeflow
-Version: 1.20.2
-```
-
-RC installations from this repository and the registered-App private test projection were verified before finalization. Existing installations keep their configured source/ref until updated; moving `stable` does not update a plugin pinned to an old release tag or to another repository.
-
-For an existing Codex installation using this repository's `stable` ref:
+Install **Yeeflow** from the marketplace. For a new CLI installation of the release candidate, run the following commands.
 
 ```sh
-codex plugin marketplace upgrade yeeflow --json
+codex plugin marketplace add Yeeflow/app-builder-plugin --ref main --sparse .agents/plugins --sparse dist/yeeflow-app-builder-plugin
+codex plugin add yeeflow-app-builder@yeeflow --json
+```
+
+### Update an existing installation
+
+Run `codex plugin marketplace list --json` to check the source of the `yeeflow` marketplace. Refresh the source you already use.
+
+- **GitHub marketplace** — Run `codex plugin marketplace upgrade yeeflow --json`. This refreshes the configured Git ref. A tag stays pinned to that release.
+- **Local checkout** — In the marketplace repository, check the branch with `git branch --show-current` and update it with `git pull --ff-only`. To try the candidate from a clean checkout, run `git switch main` before pulling. For a standalone directory without Git, refresh the local files from the intended release.
+
+Then install the refreshed version and check the result.
+
+```sh
 codex plugin add yeeflow-app-builder@yeeflow --json
 codex plugin list --marketplace yeeflow --json
 ```
 
-Confirm the installed version is `1.20.2`, then start a new conversation or reload the host to use the updated skills. If the installation is pinned to an RC or old tag, change its marketplace Git ref to `stable` first. Users of a different repository or the ChatGPT store follow their own source's update process. Repository access and each user's own OAuth authorization are still required. See [upgrade details and host limits](docs/releases/yeeflow-app-builder-v1.20.2.md).
+Look for `yeeflow-app-builder@yeeflow` with `enabled: true` and the version shown in the branch table above. Start a new conversation to load the updated skills.
 
-Verify metadata from a checkout of `stable`:
+### Check your Yeeflow connection
 
-```sh
-node scripts/inspect-codex-plugin-cache-metadata.mjs --root . --expect-version 1.20.2
-```
+Both branches use `yeeflow_mcp` at `https://api.yeeflow.com/v1/mcp`. Complete OAuth in Codex when prompted. Test with a read-only request such as “List my Yeeflow workspaces.” If your host offers multiple connections, specify the account and organization. The 2.0 skills instruct Codex to keep related operations on the selected connection and ask for clarification when the target is ambiguous.
 
 ## ChatGPT Web package
 
-ChatGPT Web uses a separate build profile with registered Apps. The Codex repository installation settings above are specific to Codex App. See [host build profiles and verification](docs/standards/plugin-host-build-profiles.md) for packaging; store submission and updates follow the OpenAI publication process separately.
+GitHub updates apply to the repository marketplace. ChatGPT installations and OpenAI store listings follow their own update process. The Git marketplace uses `yeeflow-app-builder` to preserve existing installations. The production store package uses `yeeflow` and declares the MCP server directly.
 
 ## Install in Claude
 
-Claude uses its own marketplace and package on `main` and `stable`. For Claude Code with authenticated access to this private GitHub repository:
+Claude uses its own marketplace and package on `main` and `stable`. For Claude Code, run the following commands.
 
 ```sh
 claude plugin marketplace add Yeeflow/app-builder-plugin#stable
@@ -80,7 +83,7 @@ Complete Yeeflow OAuth through the selected host's MCP connection. Each host aut
 
 1. Sign in to Claude and select the intended account or organization (for example, your Yeeflow Team).
 2. Open **Customize → Plugins → Add → Add marketplace**.
-3. Select or paste `https://github.com/Yeeflow/app-builder-plugin` and click **Sync**. This repository is public, so no GitHub repository access is required.
+3. Select or paste `https://github.com/Yeeflow/app-builder-plugin` and click **Sync**.
 4. Use the repository URL without `#stable`. This web flow reads the default `main` branch; both `main` and `stable` contain the complete Claude package.
 5. After synchronization completes, open **Discover**, find **Yeeflow** from `app-builder-plugin`, and click **Add**.
 6. In **Yours**, open Yeeflow and confirm it is enabled and shows **1.20.2**, **31 skills**, and **1 connector** (`yeeflow_mcp`). Confirm host installation separately; this release's live multi-account checks used ChatGPT Personal.
@@ -144,7 +147,7 @@ See the [native column width and density standard](docs/standards/native-collect
 
 ## Key Workflows
 
-Use the plugin to plan, incrementally build, generate, inspect, validate, and harden Yeeflow applications and packages. A normal requirement-to-live-application request defaults to the confirmation-gated MCP incremental path; package generation is an explicit delivery choice. The current package preserves support for:
+Use the plugin to plan, incrementally build, generate, inspect, validate, and harden Yeeflow applications and packages. A normal requirement-to-live-application request defaults to the confirmation-gated MCP incremental path; package generation is an explicit delivery choice. The following list describes the 1.x tools and validation workflows. For the Codex release candidate, see [Builder and Worker](#version-and-packages).
 
 - Hosted Yeeflow MCP tools for App Builder, Operations, Admin and Service Portal through the unified `https://api.yeeflow.com/v1/mcp` endpoint, with OAuth negotiated by Codex and no credentials embedded in the Plugin.
 - YAP/YAPK/YDL/YWF validators and wrapper helpers.
@@ -173,7 +176,7 @@ All live Yeeflow operations use the unified hosted MCP service declared in the p
 
 ## Development Assets
 
-The new repo intentionally keeps more than the minimal plugin distribution:
+The repository also contains the following development assets.
 
 - root-level generation and inspection scripts restored from the legacy repo
 - sanitized runtime study docs and normalized references
@@ -195,7 +198,7 @@ Changing an installation source, publishing a GitHub Release and updating a stor
 
 ## Host-specific builds
 
-The OpenAI archive builder supports Codex (direct MCP) and ChatGPT Web (registered Apps), retaining all 27 Skills and shared references. See [build profiles and verification](docs/standards/plugin-host-build-profiles.md). Run `npm run test:plugin-host-profiles` before releasing either package.
+The Codex 2.0 marketplace loads the production MCP package from `dist/yeeflow-app-builder-plugin`. The [1.x archive profiles](docs/standards/plugin-host-build-profiles.md) describe the older direct MCP and registered App builds. Keep those builds separate from the 2.0 distribution.
 
 Claude uses a separate builder and distribution. See [Claude build and installation testing](https://github.com/Yeeflow/app-builder-plugin/blob/stable/docs/claude-plugin.md). Grok Bot and Cursor use a third builder and distribution; see [docs/cursor-plugin.md](docs/cursor-plugin.md) and run `npm run test:cursor-plugin`. Shared Skill or MCP changes require validation for the affected hosts. GitHub package checks do not publish either package to a store.
 
@@ -205,6 +208,6 @@ Keep `main` as the default integration branch and `stable` as the validated inst
 
 For a new package version, rebuild and validate the affected host distributions, use RC tags when needed, and document installation acceptance before creating a final tag and GitHub Release. Preserve existing release tags. Store submissions, installed-source migration and live tenant runtime acceptance remain separate operations.
 
-## Document workflow skills
+## Document workflow skills (1.x)
 
-Version 1.19.0 adds three document/workflow specialists and six existing skill enhancements (31 skills total). See the [release notes](docs/releases/yeeflow-app-builder-v1.19.0.md) for scope and verification boundaries. Installed Codex RC discovery and resource reads passed; final installation is rechecked before stable promotion.
+Version 1.19.0 added three document/workflow specialists and six existing skill enhancements (31 skills total). See the [release notes](docs/releases/yeeflow-app-builder-v1.19.0.md) for scope and verification boundaries.
