@@ -40,6 +40,16 @@ codex plugin marketplace add Yeeflow/app-builder-plugin --ref main --sparse .age
 codex plugin add yeeflow-app-builder@yeeflow --json
 ```
 
+### New installation from a local checkout
+
+If you already have a checkout of this repository and have not registered the `yeeflow` marketplace, run these commands from the repository root. The checkout must contain `.agents/plugins/marketplace.json` and `dist/yeeflow-app-builder-plugin`.
+
+```sh
+git branch --show-current
+codex plugin marketplace add "$PWD" --json
+codex plugin add yeeflow-app-builder@yeeflow --json
+```
+
 ### Update an existing installation
 
 Run `codex plugin marketplace list --json` to check the source of the `yeeflow` marketplace. Refresh the source you already use.
@@ -55,6 +65,8 @@ codex plugin list --marketplace yeeflow --json
 ```
 
 Look for `yeeflow-app-builder@yeeflow` with `enabled: true` and the version shown in the branch table above. Start a new conversation to load the updated skills.
+
+**If the Git checkout times out**, run `codex plugin list --marketplace yeeflow --json` to see which version is installed. A failed refresh can leave the previous snapshot in place. Retry the marketplace upgrade when the GitHub connection is stable, then repeat the install and version check. If the version stays at 1.20.2, check whether the source is pinned to `stable` before retrying.
 
 ### Check your Yeeflow connection
 
