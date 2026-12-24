@@ -1,8 +1,1 @@
-{
-  "mcpServers": {
-    "yeeflow_mcp": {
-      "type": "http",
-      "url": "https://api.yeeflow.com/v1/mcp"
-    }
-  }
-}
+{"mcpServers":{"yeeflow_mcp":{"extensions":{"com.openai":{"auth":{"authorizationUrl":"https://login.yeeflow.com/connect/authorize","baseScopes":["basic_api","openid","offline_access"],"client":{"mode":"dcr"},"registrationUrl":"https://login.yeeflow.com/connect/register","tokenUrl":"https://login.yeeflow.com/connect/token","type":"oauth"}}},"type":"http","url":"https://api.yeeflow.com/v1/mcp"}}}
