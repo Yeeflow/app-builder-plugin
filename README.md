@@ -1,17 +1,21 @@
 # Yeeflow App Builder Plugin
 
-Use Yeeflow in Codex to build applications, manage records and handle approval tasks. Choose your Codex branch before installing or updating.
+Use Yeeflow in Codex to build applications, manage records and handle approval tasks. **Install from `stable` for Codex 2.0.0.** If your marketplace already tracks `stable`, [update your existing installation](#update-an-existing-installation).
 
 ## Version and packages
 
-| Codex branch | Version | Skills | Choose this branch for |
+| Codex branch | Version | Skills | Purpose |
 | --- | --- | --- | --- |
-| [main](https://github.com/Yeeflow/app-builder-plugin/tree/main/dist/yeeflow-app-builder-plugin) | **2.0.0** | 2 | Using the Builder and Worker workflows against the production Yeeflow service |
-| [stable](https://github.com/Yeeflow/app-builder-plugin/tree/stable/dist/yeeflow-app-builder-plugin) | **1.20.2** | 31 | Keeping the [validated 1.x release](docs/releases/yeeflow-app-builder-v1.20.2.md) |
+| [stable](https://github.com/Yeeflow/app-builder-plugin/tree/stable/dist/yeeflow-app-builder-plugin) | **2.0.0** | 2 | Recommended for installation and upgrades |
+| [main](https://github.com/Yeeflow/app-builder-plugin/tree/main/dist/yeeflow-app-builder-plugin) | **2.0.0** | 2 | Integration and testing of upcoming changes |
 
-Both branches use the same plugin ID, `yeeflow-app-builder@yeeflow`, and the same [marketplace entry](.agents/plugins/marketplace.json). Updating a marketplace pinned to `stable` keeps you on 1.20.2. To use 2.0.0, select `main` as the Git ref for the Yeeflow marketplace.
+Both branches use the same plugin ID, `yeeflow-app-builder@yeeflow`, and [marketplace entry](.agents/plugins/marketplace.json). Version 2.0.0 connects to Yeeflow production through `yeeflow_mcp`.
 
-On `main`, [Builder](dist/yeeflow-app-builder-plugin/skills/yeeflow-builder/SKILL.md) uses the bundled SDK to plan and validate application changes. [Worker](dist/yeeflow-app-builder-plugin/skills/yeeflow-worker/SKILL.md) handles records, tasks, sharing and administration. If you previously invoked a specialist skill by name, describe the outcome you need to Builder or Worker.
+### Moving from 1.20.2
+
+The 31 specialist skills are now organized into two workflows. [Builder](dist/yeeflow-app-builder-plugin/skills/yeeflow-builder/SKILL.md) uses the bundled SDK to plan and validate application changes. [Worker](dist/yeeflow-app-builder-plugin/skills/yeeflow-worker/SKILL.md) handles records, tasks, sharing and administration. Update saved prompts that name a 1.x skill to describe the outcome you need from Builder or Worker.
+
+If you need the [1.20.2 release](docs/releases/yeeflow-app-builder-v1.20.2.md), use the Git tag `yeeflow-app-builder-plugin-v1.20.2`. A marketplace pinned to this tag stays on 1.20.2.
 
 | Host | Marketplace / plugin | Package |
 | --- | --- | --- |
@@ -23,11 +27,11 @@ On `main`, [Builder](dist/yeeflow-app-builder-plugin/skills/yeeflow-builder/SKIL
 
 ### New GitHub installation
 
-In Codex, add the Git marketplace using the settings below. Choose `stable` instead of `main` for version 1.20.2. Use a GitHub account with access to the repository.
+In Codex, add the Git marketplace using the settings below. Use a GitHub account with access to the repository.
 
 ```text
 Source: https://github.com/Yeeflow/app-builder-plugin.git
-Git ref: main
+Git ref: stable
 Sparse paths:
   .agents/plugins
   dist/yeeflow-app-builder-plugin
@@ -36,7 +40,7 @@ Sparse paths:
 Install **Yeeflow** from the marketplace. For a new CLI installation of 2.0.0, run the following commands.
 
 ```sh
-codex plugin marketplace add Yeeflow/app-builder-plugin --ref main --sparse .agents/plugins --sparse dist/yeeflow-app-builder-plugin
+codex plugin marketplace add Yeeflow/app-builder-plugin --ref stable --sparse .agents/plugins --sparse dist/yeeflow-app-builder-plugin
 codex plugin add yeeflow-app-builder@yeeflow --json
 ```
 
@@ -55,7 +59,7 @@ codex plugin add yeeflow-app-builder@yeeflow --json
 Run `codex plugin marketplace list --json` to check the source of the `yeeflow` marketplace. Refresh the source you already use.
 
 - **GitHub marketplace** — Run `codex plugin marketplace upgrade yeeflow --json`. This refreshes the configured Git ref. A tag stays pinned to that release.
-- **Local checkout** — In the marketplace repository, check the branch with `git branch --show-current` and update it with `git pull --ff-only`. To use 2.0.0 from a clean checkout, run `git switch main` before pulling. For a standalone directory without Git, refresh the local files from the intended release.
+- **Local checkout** — In the marketplace repository, check the branch with `git branch --show-current` and update it with `git pull --ff-only`. To follow the installation channel from a clean checkout, run `git switch stable` before pulling. For a standalone directory without Git, refresh the local files from the intended release.
 
 Then install the refreshed version and check the result.
 
@@ -64,9 +68,9 @@ codex plugin add yeeflow-app-builder@yeeflow --json
 codex plugin list --marketplace yeeflow --json
 ```
 
-Look for `yeeflow-app-builder@yeeflow` with `enabled: true` and the version shown in the branch table above. Start a new conversation to load the updated skills.
+For `stable`, confirm that `yeeflow-app-builder@yeeflow` shows version `2.0.0` and `enabled: true`. Start a new conversation to load the updated skills.
 
-**If the Git checkout times out**, run `codex plugin list --marketplace yeeflow --json` to see which version is installed. A failed refresh can leave the previous snapshot in place. Retry the marketplace upgrade when the GitHub connection is stable, then repeat the install and version check. If the version stays at 1.20.2, check whether the source is pinned to `stable` before retrying.
+**If the Git checkout times out**, run `codex plugin list --marketplace yeeflow --json` to see which version is installed. A failed refresh can leave the previous snapshot in place. Retry the marketplace upgrade when the GitHub connection is stable, then repeat the install and version check. If the version stays at 1.20.2, check for a pinned tag or an outdated local checkout.
 
 ### Check your Yeeflow connection
 
