@@ -6,10 +6,10 @@ Use Yeeflow in Codex to build applications, manage records and handle approval t
 
 | Codex branch | Version | Skills | Choose this branch for |
 | --- | --- | --- | --- |
-| [main](https://github.com/Yeeflow/app-builder-plugin/tree/main/dist/yeeflow-app-builder-plugin) | **2.0.0-rc.71** | 2 | Testing the new Builder and Worker workflows against the production Yeeflow service |
+| [main](https://github.com/Yeeflow/app-builder-plugin/tree/main/dist/yeeflow-app-builder-plugin) | **2.0.0** | 2 | Using the Builder and Worker workflows against the production Yeeflow service |
 | [stable](https://github.com/Yeeflow/app-builder-plugin/tree/stable/dist/yeeflow-app-builder-plugin) | **1.20.2** | 31 | Keeping the [validated 1.x release](docs/releases/yeeflow-app-builder-v1.20.2.md) |
 
-Both branches use the same plugin ID, `yeeflow-app-builder@yeeflow`, and the same [marketplace entry](.agents/plugins/marketplace.json). Updating a marketplace pinned to `stable` keeps you on 1.20.2. To try the release candidate, select `main` as the Git ref for the Yeeflow marketplace.
+Both branches use the same plugin ID, `yeeflow-app-builder@yeeflow`, and the same [marketplace entry](.agents/plugins/marketplace.json). Updating a marketplace pinned to `stable` keeps you on 1.20.2. To use 2.0.0, select `main` as the Git ref for the Yeeflow marketplace.
 
 On `main`, [Builder](dist/yeeflow-app-builder-plugin/skills/yeeflow-builder/SKILL.md) uses the bundled SDK to plan and validate application changes. [Worker](dist/yeeflow-app-builder-plugin/skills/yeeflow-worker/SKILL.md) handles records, tasks, sharing and administration. If you previously invoked a specialist skill by name, describe the outcome you need to Builder or Worker.
 
@@ -33,7 +33,7 @@ Sparse paths:
   dist/yeeflow-app-builder-plugin
 ```
 
-Install **Yeeflow** from the marketplace. For a new CLI installation of the release candidate, run the following commands.
+Install **Yeeflow** from the marketplace. For a new CLI installation of 2.0.0, run the following commands.
 
 ```sh
 codex plugin marketplace add Yeeflow/app-builder-plugin --ref main --sparse .agents/plugins --sparse dist/yeeflow-app-builder-plugin
@@ -55,7 +55,7 @@ codex plugin add yeeflow-app-builder@yeeflow --json
 Run `codex plugin marketplace list --json` to check the source of the `yeeflow` marketplace. Refresh the source you already use.
 
 - **GitHub marketplace** — Run `codex plugin marketplace upgrade yeeflow --json`. This refreshes the configured Git ref. A tag stays pinned to that release.
-- **Local checkout** — In the marketplace repository, check the branch with `git branch --show-current` and update it with `git pull --ff-only`. To try the candidate from a clean checkout, run `git switch main` before pulling. For a standalone directory without Git, refresh the local files from the intended release.
+- **Local checkout** — In the marketplace repository, check the branch with `git branch --show-current` and update it with `git pull --ff-only`. To use 2.0.0 from a clean checkout, run `git switch main` before pulling. For a standalone directory without Git, refresh the local files from the intended release.
 
 Then install the refreshed version and check the result.
 
@@ -159,7 +159,7 @@ See the [native column width and density standard](docs/standards/native-collect
 
 ## Key Workflows
 
-Use the plugin to plan, incrementally build, generate, inspect, validate, and harden Yeeflow applications and packages. A normal requirement-to-live-application request defaults to the confirmation-gated MCP incremental path; package generation is an explicit delivery choice. The following list describes the 1.x tools and validation workflows. For the Codex release candidate, see [Builder and Worker](#version-and-packages).
+Use the plugin to plan, incrementally build, generate, inspect, validate, and harden Yeeflow applications and packages. A normal requirement-to-live-application request defaults to the confirmation-gated MCP incremental path; package generation is an explicit delivery choice. The following list describes the 1.x tools and validation workflows. For Codex 2.0, see [Builder and Worker](#version-and-packages).
 
 - Hosted Yeeflow MCP tools for App Builder, Operations, Admin and Service Portal through the unified `https://api.yeeflow.com/v1/mcp` endpoint, with OAuth negotiated by Codex and no credentials embedded in the Plugin.
 - YAP/YAPK/YDL/YWF validators and wrapper helpers.

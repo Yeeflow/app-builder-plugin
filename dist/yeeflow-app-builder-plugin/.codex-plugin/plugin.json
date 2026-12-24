@@ -105,5 +105,5 @@
   "mcpServers": "./.mcp.json",
   "name": "yeeflow-app-builder",
   "skills": "./skills/",
-  "version": "2.0.0-rc.71"
+  "version": "2.0.0"
 }

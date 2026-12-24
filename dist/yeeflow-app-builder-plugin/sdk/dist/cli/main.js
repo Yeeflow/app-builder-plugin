@@ -3231,7 +3231,8 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
     return { ...summary(run), preparedView: prepared.kind === "PreparedView" ? prepared.view : null, fixedRequest: prepared.request };
   }
   if (command === "run resume") {
-    const { writerOwnerId, recoveryToken: legacyOwnerId } = input;
+    const { writerOwnerId } = input;
+    const legacyOwnerId = input.recoveryToken;
     requireValue(writerOwnerId === void 0 || legacyOwnerId === void 0 || writerOwnerId === legacyOwnerId, "WriterRecoveryIdentityMismatch", "writerOwnerId");
     const ownerId = writerOwnerId ?? legacyOwnerId;
     if (ownerId !== void 0)
