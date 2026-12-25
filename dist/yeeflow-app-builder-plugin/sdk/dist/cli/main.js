@@ -160,8 +160,8 @@ import {
   verifyListCreate,
   workflowDraftMcpAccess,
   workflowLifecycleSummary
-} from "../shared/chunk-3DYTH6TW.js";
-import "../shared/chunk-ON72RV53.js";
+} from "../shared/chunk-66HRRLCP.js";
+import "../shared/chunk-TVJLKLNH.js";
 import {
   ClaudeCodeHostAdapter,
   CodexHostAdapter,
@@ -178,7 +178,7 @@ import {
   WorkflowGraphValidationError,
   prepareLocalApprovalWorkflow,
   validateHostModelOptions
-} from "../shared/chunk-5XPLCNUS.js";
+} from "../shared/chunk-MILB6EIB.js";
 import "../shared/chunk-WLF32XHV.js";
 import "../shared/chunk-DNVN4P64.js";
 import {
@@ -1486,6 +1486,9 @@ async function preparePublishedApprovalWorkflow(resourceCatalog, input, signal) 
 }
 
 // dist/cli/main.js
+function dispatchSummary({ run, action, call, dispatch, authorization }) {
+  return { ...summary(run), action, call, dispatch, authorization };
+}
 function summary(run) {
   const attempts = run.steps.map(currentAttempt);
   const status = attempts.some((a) => a.state === "WaitingManual") ? "Unknown" : run.cancelled ? "Cancelled" : attempts.some((a) => a.state === "Submitting") ? "Accepted" : attempts.some((a) => a.state === "Failed") ? "Failed" : attempts.every((a) => a.state === "Succeeded") ? "Succeeded" : "Ready";
@@ -3151,7 +3154,7 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
     }
     if (command === "form dispatch-gate") {
       const result2 = await form.dispatchGate(store, revision, required(input.action, "action"));
-      return { ...summary(result2.run), action: result2.action, call: result2.call, dispatch: result2.dispatch, authorization: result2.authorization };
+      return dispatchSummary(result2);
     }
     const stepKey2 = required(input.stepKey, "stepKey"), attempt2 = required(input.attempt, "attempt");
     if (command === "form verify-readback")
@@ -3182,7 +3185,7 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
     }
     if (command === "fields dispatch-gate") {
       const result2 = await fields.dispatchGate(store, revision, required(input.action, "action"));
-      return { ...summary(result2.run), action: result2.action, call: result2.call, dispatch: result2.dispatch, authorization: result2.authorization };
+      return dispatchSummary(result2);
     }
     const stepKey2 = required(input.stepKey, "stepKey"), attempt2 = required(input.attempt, "attempt");
     if (command === "fields reconcile") {
@@ -3206,15 +3209,18 @@ async function executeCommand(command, input, projectRoot, logger, release, sign
     const native = new NativeViewAdapter(identity, operation, logger);
     if (command === "native layout-neighbor-read-handoff")
       return { status: "Ready", ...await native.layoutNeighborReadHandoff(store, revision, required(input.reads, "reads")) };
-    if (command === "native decode-read")
-      return { status: "Ready", context: await native.decodeReads(store, revision, required(input.reads, "reads")), source: "host-reported-response", authorization: "none-from-file" };
+    if (command === "native decode-read") {
+      const context2 = await native.decodeReads(store, revision, required(input.reads, "reads"));
+      const readAuthority = "none-from-file";
+      return { status: "Ready", context: context2, source: "host-reported-response", authorization: readAuthority };
+    }
     if (command === "native accept-response") {
       const result = await native.acceptResponse(store, revision, required(input.action, "action"), required(input.response, "response"));
       return { ...summary(result.run), duplicate: result.duplicate, receiptSource: "host-reported", execution: "native-host-handoff" };
     }
     if (command === "native dispatch-gate") {
       const result = await native.dispatchGate(store, revision, required(input.action, "action"));
-      return { ...summary(result.run), action: result.action, call: result.call, dispatch: result.dispatch, authorization: result.authorization };
+      return dispatchSummary(result);
     }
     const stepKey2 = required(input.stepKey, "stepKey"), attempt2 = required(input.attempt, "attempt");
     if (command === "native read-handoff" || command === "native read-layout-handoff") {

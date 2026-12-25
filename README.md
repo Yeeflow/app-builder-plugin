@@ -1,15 +1,21 @@
 # Yeeflow App Builder Plugin
 
-Use Yeeflow in Codex to build applications, manage records and handle approval tasks. **Install from `stable` for Codex 2.0.0.** If your marketplace already tracks `stable`, [update your existing installation](#update-an-existing-installation).
+Use Yeeflow in Codex to build applications, manage records and handle approval tasks. **Install from `stable` for Codex 2.0.7.** If your marketplace already tracks `stable`, [update your existing installation](#update-an-existing-installation).
 
 ## Version and packages
 
 | Codex branch | Version | Skills | Purpose |
 | --- | --- | --- | --- |
-| [stable](https://github.com/Yeeflow/app-builder-plugin/tree/stable/dist/yeeflow-app-builder-plugin) | **2.0.0** | 2 | Recommended for installation and upgrades |
-| [main](https://github.com/Yeeflow/app-builder-plugin/tree/main/dist/yeeflow-app-builder-plugin) | **2.0.0** | 2 | Integration and testing of upcoming changes |
+| [stable](https://github.com/Yeeflow/app-builder-plugin/tree/stable/dist/yeeflow-app-builder-plugin) | **2.0.7** | 2 | Recommended for installation and upgrades |
+| [main](https://github.com/Yeeflow/app-builder-plugin/tree/main/dist/yeeflow-app-builder-plugin) | **2.0.7** | 2 | Integration and testing of upcoming changes |
 
-Both branches use the same plugin ID, `yeeflow-app-builder@yeeflow`, and [marketplace entry](.agents/plugins/marketplace.json). Version 2.0.0 connects to Yeeflow production through `yeeflow_mcp`.
+Both branches use the same plugin ID, `yeeflow-app-builder@yeeflow`, and [marketplace entry](.agents/plugins/marketplace.json). Version 2.0.7 connects to Yeeflow production through `yeeflow_mcp`.
+
+### What changed in Codex 2.0.7
+
+New gallery views use the list’s `Title` field by default. You can choose another field, even if it does not appear on the card. If the list has no `Title` field, specify a title field when creating the gallery. Existing views keep their settings.
+
+Install from the [stable marketplace](#install-in-codex-app). Historical ZIP files have been removed from `dist/`. For an older version, use the corresponding Git tag when available.
 
 ### Moving from 1.20.2
 
@@ -37,7 +43,7 @@ Sparse paths:
   dist/yeeflow-app-builder-plugin
 ```
 
-Install **Yeeflow** from the marketplace. For a new CLI installation of 2.0.0, run the following commands.
+Install **Yeeflow** from the marketplace. For a new CLI installation of 2.0.7, run the following commands.
 
 ```sh
 codex plugin marketplace add Yeeflow/app-builder-plugin --ref stable --sparse .agents/plugins --sparse dist/yeeflow-app-builder-plugin
@@ -68,7 +74,7 @@ codex plugin add yeeflow-app-builder@yeeflow --json
 codex plugin list --marketplace yeeflow --json
 ```
 
-For `stable`, confirm that `yeeflow-app-builder@yeeflow` shows version `2.0.0` and `enabled: true`. Start a new conversation to load the updated skills.
+For `stable`, confirm that `yeeflow-app-builder@yeeflow` shows version `2.0.7` and `enabled: true`. Start a new conversation to load the updated skills.
 
 **If the Git checkout times out**, run `codex plugin list --marketplace yeeflow --json` to see which version is installed. A failed refresh can leave the previous snapshot in place. Retry the marketplace upgrade when the GitHub connection is stable, then repeat the install and version check. If the version stays at 1.20.2, check for a pinned tag or an outdated local checkout.
 
